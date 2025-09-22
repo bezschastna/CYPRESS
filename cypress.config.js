@@ -7,8 +7,8 @@ module.exports = defineConfig({
       runMode:1,
       openMode:1
     },
-    // viewportHeight: 1000,
-    // viewportWidth:1000,
+    viewportHeight: 900,
+    viewportWidth:1400,
     defaultCommandTimeout: 8000,
     pageLoadTimeout: 30000,
     video: true,
