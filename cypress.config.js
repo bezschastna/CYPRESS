@@ -4,8 +4,8 @@ module.exports = defineConfig({
   e2e: {
     baseUrl: 'https://guest:welcome2qauto@qauto.forstudy.space',
     retries: {
-      runMode:1,
-      openMode:1
+      runMode:0,
+      openMode:0
     },
     // viewportHeight: 1000,
     // viewportWidth:1000,
