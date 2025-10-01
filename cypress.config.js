@@ -2,17 +2,21 @@ const { defineConfig } = require("cypress");
 
 module.exports = defineConfig({
   e2e: {
-    baseUrl: 'https://example.cypress.io/',
+    baseUrl: 'https://guest:welcome2qauto@qauto.forstudy.space',
     retries: {
-      runMode:1,
-      openMode:1
+      runMode: 1,
+      openMode: 0
     },
-    // viewportHeight: 1000,
-    // viewportWidth:1000,
+    env: {
+      'USER_EMAIL': 'bezschastna.yuliia+8@gmail.com',
+      'USER_PASSWORD': '123456hU'
+    },
+    // viewportHeight: 200,
+    // viewportWidth: 300
     defaultCommandTimeout: 8000,
     pageLoadTimeout: 30000,
     video: true,
     screenshotOnRunFailure: true
   },
-  projectId: "w3fefo"
+  projectId: "axofa4",
 });
