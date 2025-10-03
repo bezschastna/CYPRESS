@@ -61,15 +61,23 @@ class GaragePage {
     }
 
     get firstEditIcon() {
-        return cy.get('span.icon-edit').first()
+        return cy.get('span.icon-edit').first();
     }
 
     get removeCarButton() {
-        return cy.get('button.btn-outline-danger')
+        return cy.get('button.btn-outline-danger');
     }
 
     get removeButton() {
-        return cy.get('button.btn-danger')
+        return cy.get('button.btn-danger');
+    }
+
+    get fuelExpensesLink() {
+        return cy.get('nav.sidebar>a[href="/panel/expenses"]');
+    }
+
+    get GarageLink() {
+        return cy.get('nav.sidebar>a[href="/panel/garage"]');
     }
 
     verifyPageHeaderIsVisible() {
@@ -139,17 +147,24 @@ class GaragePage {
     }
 
     clickFirstEditIcon() {
-        this.firstEditIcon.click()
+        this.firstEditIcon.click();
     }
 
     clickRemoveCarButton() {
-        this.removeCarButton.click()
+        this.removeCarButton.click();
     }
 
     clickRemoveButton() {
-        this.removeButton.click()
+        this.removeButton.click();
     }
 
+    clickFuelExpensesLink() {
+        this.fuelExpensesLink.click();;
+    }
+
+    clickGarageLink() {
+        this.GarageLink.click();
+    }
 }
 
 export default new GaragePage();

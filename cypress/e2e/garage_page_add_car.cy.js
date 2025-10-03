@@ -2,14 +2,14 @@ import LoginForm from "../pom/forms/LoginForm"
 import HomePage from "../pom/pages/HomePage"
 import GaragePage from "../pom/pages/GaragePage"
 
-        let selectedBrandName;
-        let selectedModelName;
-        let enteredMileage;
+let selectedBrandName;
+let selectedModelName;
+let enteredMileage;
 
 describe('Verification of "Add car" dialog', () => {
 
     beforeEach(() => {
-        cy.visit('/')
+        cy.visit('/');
         HomePage.openSignInForm();
         LoginForm.signInWithCredentials(Cypress.env('USER_EMAIL'), Cypress.env('USER_PASSWORD'));
     })
@@ -19,12 +19,12 @@ describe('Verification of "Add car" dialog', () => {
         beforeEach(() => {
             GaragePage.clickAddCarButton();
         })
-        
+
         it('Verify "Add a car" dialog appears on "Add button" button click', () => {
             GaragePage.modalTitle.should('have.text', 'Add a car');
         })
 
-        it.only('Verify successful car addition with all valid data ', () => {
+        it('Verify successful car addition with all valid data ', () => {
 
             GaragePage.selectsRandomCarBrand();
             GaragePage.selectedCarBrand.invoke('text').then(text => {
@@ -45,8 +45,6 @@ describe('Verification of "Add car" dialog', () => {
             cy.then(() => {
 
                 const fullCarName = `${selectedBrandName} ${selectedModelName}`;
-
-
                 cy.contains('p.car_name', fullCarName).closest('li.car-item').find('input[type="number"]').should('have.value', enteredMileage);
             });
         });
@@ -171,7 +169,7 @@ describe('Verification of "Add car" dialog', () => {
 
     context('Check car limit and delete car', () => {
 
-        it.only('Verify error message when cars limit reached', () => {
+        it('Verify error message when cars limit reached', () => {
 
             GaragePage.listAddedCars
                 .then(($carAmount) => {
@@ -196,12 +194,11 @@ describe('Verification of "Add car" dialog', () => {
                         if (i == 25) {
                             GaragePage.carLimitError.should('be.visible').should('have.text', 'Cars limit reached');
                         }
-
                     }
                 })
         })
 
-        it.only('Check successful deleting all cars', () => {
+        it('Check successful deleting all cars', () => {
             GaragePage.listAddedCars
                 .then(($carAmount) => {
                     for (let i = $carAmount.length; i > 0; i--) {
@@ -213,8 +210,6 @@ describe('Verification of "Add car" dialog', () => {
                     }
                 })
             GaragePage.modalDialog.should('not.exist');
-
-
         })
     })
 })
