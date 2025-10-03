@@ -19,6 +19,7 @@ describe('Verification of "Add car" dialog', () => {
         beforeEach(() => {
             GaragePage.clickAddCarButton();
         })
+        
         it('Verify "Add a car" dialog appears on "Add button" button click', () => {
             GaragePage.modalTitle.should('have.text', 'Add a car');
         })
