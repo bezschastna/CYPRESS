@@ -83,7 +83,7 @@ describe('API tests for Garage page', () => {
             });
         });
 
-        it('Change car information', () => {
+        it('Check it is possible to change car information', () => {
             cy.request({
                 method: 'PUT',
                 url: `/api/cars/${carId}`,
@@ -100,7 +100,7 @@ describe('API tests for Garage page', () => {
             });
         });
 
-        it('Creates an expense', () => {
+        it('Check it is possible to creates an expense', () => {
             cy.request({
                 method: 'POST',
                 url: '/api/expenses',
@@ -121,7 +121,7 @@ describe('API tests for Garage page', () => {
             });
         });
 
-        it('Edits an expense', () => {
+        it('Check it is possible to edits an expense', () => {
             cy.request({
                 method: 'POST',
                 url: '/api/expenses',
@@ -159,7 +159,7 @@ describe('API tests for Garage page', () => {
             });
         });
 
-        it('Removes an expense', () => {
+        it('Check it is possible to removes an expense', () => {
             cy.request({
                 method: 'POST',
                 url: '/api/expenses',
@@ -185,7 +185,7 @@ describe('API tests for Garage page', () => {
             });
         });
 
-    after(() => {
+        after(() => {
             cy.request({
                 method: 'GET',
                 url: '/api/cars',
