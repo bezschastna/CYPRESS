@@ -19,7 +19,7 @@ it('Check that name of user is Polar Bear', () => {
     LoginForm.signInWithCredentials(Cypress.env('USER_EMAIL'), Cypress.env('USER_PASSWORD'));
     cy.get('div.sidebar_btn-group a[href="/panel/profile"]').click();
     cy.wait('@fakeProfile');
-    cy.get('div.profile p').should('have.text', 'Polar Bear')
+    cy.get('div.profile p').should('have.text', 'Polar Bear');
 })
 
 
